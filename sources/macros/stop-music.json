@@ -1,0 +1,12 @@
+{
+  "_id": "zjm6sZoVCVCLBoa4",
+  "name": "PROD - Couper musique",
+  "type": "script",
+  "img": "icons/svg/sound-off.svg",
+  "scope": "global",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "command": "const api = game.modules.get(\"evil-toolbox\")?.api;\nif (typeof api?.stopMusic !== \"function\") return ui.notifications.error(\"Evil Toolbox : API indisponible.\");\nreturn await api.stopMusic();"
+}

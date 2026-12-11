@@ -1,6 +1,6 @@
 # Evilbram Toolbox
 
-Version : 1.6.0
+Version : 1.7.0
 
 Identifiant technique : `evil-toolbox`
 
@@ -16,17 +16,63 @@ Identifiant technique : `evil-toolbox`
 Evilbram Toolbox regroupe des outils transversaux réutilisables entre plusieurs worlds Foundry VTT :
 playlists et bruitages, macros MJ/joueur et utilitaires d'interface.
 
-Macros incluses dans le compendium :
-- Afficher fiche personnage
-- PROD - Lumière
-- PROD - Couper musique
-- PROD - Reset brouillard
-- FX - Météo
-- FX - Éclair
-- FX - Tic Tac
-- Console MJ
+## Volet Toolbox — réservé au MJ
 
-La catégorie JEU de la Console MJ est volontairement conservée comme zone de personnalisation locale propre à chaque world.
+Un onglet natif Toolbox (icône outils croisés), placé sous le répertoire Actors, regroupe les raccourcis dans la barre latérale droite de Foundry. Il est indépendant de la Console MJ.
+
+### OBS Stream Director
+
+- Limitation de la carte aux bords de l’écran, pause du suivi et sélection du joueur suivi.
+- Hors combat : tous les jetons possédés, pion précis, clonage de la vue du MJ, ajustement de la carte à l’écran.
+- En combat : tous les jetons possédés, combattant actif, personnages assignés aux comptes joueurs, clonage de la vue du MJ, ajustement de la carte à l’écran.
+- Suivi d’un pion précis : priorité au premier token sélectionné sur le canvas ; sinon premier token du personnage assigné au joueur choisi. Sans cible, le suivi reste inchangé. En mode pion précis hors combat, changer de joueur dans le menu actualise directement la cible, si elle existe.
+- Les presets statiques et animés de la scène affichée peuvent être lancés directement.
+- Les états et icônes de suivi reprennent les commandes natives d’OBS Utils ; le bloc s’actualise avec les réglages, le combat et la scène.
+
+### Gestion partie
+
+Six boutons utilisant les icônes des macros : Amener ici, Stop musique, Reset brouillard, Éclair, Tic Tac et Fermer visuels. Chaque action utilise la même API que les macros et la Console MJ. Fermer visuels ferme les médias Share Media en plein écran sur les clients connectés, MJ et OBS compris.
+
+## Intégration OBS Utils
+
+- Dépendances requises : OBS Utils (`obs-utils`) et Share Media (`share-media`). Le profil et le bloc de régie OBS sont vérifiés pour OBS Utils **5.3.2** ; ils n’agissent pas sur une version non reconnue. Share Media 2.13.14 est la référence de développement pour la fermeture plein écran.
+- À la première initialisation du World par le MJ actif, création du compte exact `OBS` (Joueur de confiance) et de l’Actor `* Caméra OBS` si absents. Le type d’Actor provient du système actif ; caméra liée, 1,5 × 1,5 case, texture ×2, masquée par défaut, nom et ressources non affichés. Le compte OBS reste Propriétaire de cette caméra.
+- Les Actors World créés/importés reçoivent automatiquement au minimum le droit Observateur pour OBS si l’option est active (par défaut). Les droits supérieurs et les droits des autres comptes sont préservés. Aucune rétrogradation des Actors existants. L’action contextuelle OBS Observateur et l’attribution globale Propriétaire avec confirmation restent disponibles.
+- Les options natives de Toolbox contiennent le profil OBS Utils (26 paramètres de référence). Application automatique uniquement si aucun réglage OBS concerné n’est déjà enregistré ; marqueur propre au World, aucune réinitialisation aux redémarrages. Application ou sauvegarde manuelle du profil depuis les options. Les réglages Dice So Nice sont ignorés si le module est inactif.
+- Le profil embarqué désactive `trackObserverTokens` afin de limiter le suivi de groupe aux jetons possédés ; les Worlds et profils personnalisés existants ne sont pas écrasés. Les anciens PNJ déjà attribués Propriétaire à OBS doivent être corrigés manuellement si nécessaire.
+- Les identifiants locaux OBS, connexions WebSocket, OBS Remote et overlays ne sont pas transférés par le profil.
+
+## Macros et Console MJ
+
+Les 13 macros du compendium appellent l’API publique du module. Leur logique réside dans `scripts/macros/` ; mettre à jour le module suffit pour actualiser les macros déjà converties, sans réimport ni reconstruction du pack.
+
+| Macro | API |
+|---|---|
+| Afficher fiche personnage | `openCharacterSheet()` |
+| Amener ici | `pullPlayers()` |
+| Console MJ | `openGMConsole()` |
+| FX - Éclair | `playLightning()` |
+| FX - Météo | `openWeather()` |
+| FX - Tic Tac | `playTickTock()` |
+| PROD - Couper musique | `stopMusic()` |
+| PROD - Fermer visuels | `closeSharedMedia()` |
+| PROD - Gestion MP | `openPrivateMessages()` |
+| PROD - Lumière | `openLightPicker()` |
+| PROD - Reset brouillard | `resetFog()` |
+| PROD - Visuels MJ | `openVisuals()` |
+| Régler les volumes | `setVolumes()` |
+
+Exemple :
+
+```js
+await game.modules.get("evil-toolbox").api.openGMConsole();
+```
+
+La Console MJ conserve ses catégories PROD, FX et JEU. PROD inclut Amener ici (déplacement des clients connectés vers la scène et le niveau choisis) et Fermer visuels. Visuels MJ et MP MJ restent accessibles indépendamment. Les raccourcis intégrés n'exigent plus l'import des macros correspondantes dans le World. Les fonctions réservées au MJ conservent leurs contrôles ; les macros Afficher fiche personnage et Régler les volumes sont utilisables par les joueurs. Les volumes affichés sont 15 % musique, 60 % environnement et 60 % interface, convertis via AudioHelper.
+
+La catégorie JEU reste un emplacement pour les entrées spécifiques au World. Les anciennes copies de macros antérieures à la migration API doivent être remplacées une dernière fois ; la synchronisation du compendium ne modifie pas les macros World.
+
+Les playlists utilisent la bibliothèque externe `assets/Audio/` (non embarquée). FX Tic Tac conserve l'UUID du son dans la playlist importée : il faut importer les playlists en préservant les identifiants, conformément au workflow utilisé. FX Éclair sélectionne le bruitage de tonnerre dans le compendium Bruitages & FX.
 
 ## Visualisation des permissions
 
@@ -131,8 +177,7 @@ Le compendium `EVILBRAM - Règles systèmes de jeu` est rangé dans le dossier `
 
 ## Statut
 
-Version 1.6.0 : ajout de l’Assistant MJ CoC7 et du compendium transversal de règles.
-
+Version 1.7.0 : intégration OBS Utils, initialisation OBS, onglet Toolbox, migration des 13 macros vers l’API et fermeture des médias Share Media. Les autres fonctionnalités et les quatre compendiums actifs sont conservés.
 
 ### Messages privés — 1.5.2
 

@@ -1,0 +1,106 @@
+[
+  {
+    "id": "iACsTcQidqxmqzUa",
+    "name": "Afficher fiche personnage",
+    "file": "character-sheet.json",
+    "api": "openCharacterSheet",
+    "source": "old-fiche.json",
+    "existing": true
+  },
+  {
+    "id": "gsgYvGSxjg3eM8Da",
+    "name": "Amener ici",
+    "file": "pull-players.json",
+    "api": "pullPlayers",
+    "source": "fvtt-Macro-amener-ici-gsgYvGSxjg3eM8Da.json",
+    "existing": false
+  },
+  {
+    "id": "fUfxE3bYeki0Ah3N",
+    "name": "Console MJ",
+    "file": "console-mj.json",
+    "api": "openGMConsole",
+    "source": "fvtt-Macro-console-mj-fUfxE3bYeki0Ah3N.json",
+    "existing": true
+  },
+  {
+    "id": "Dc9qysmn6xDbGIPZ",
+    "name": "FX - Météo",
+    "file": "weather.json",
+    "api": "openWeather",
+    "source": "fvtt-Macro-fx-meteo-Dc9qysmn6xDbGIPZ.json",
+    "existing": true
+  },
+  {
+    "id": "iPtgG54WkDWIrGVA",
+    "name": "FX - Tic Tac",
+    "file": "tick-tock.json",
+    "api": "playTickTock",
+    "source": "fvtt-Macro-fx-tic-tac-iPtgG54WkDWIrGVA.json",
+    "existing": true
+  },
+  {
+    "id": "LD2NW8dH1bXhpGx7",
+    "name": "FX - Éclair",
+    "file": "lightning.json",
+    "api": "playLightning",
+    "source": "fvtt-Macro-fx-eclair-LD2NW8dH1bXhpGx7.json",
+    "existing": true
+  },
+  {
+    "id": "zjm6sZoVCVCLBoa4",
+    "name": "PROD - Couper musique",
+    "file": "stop-music.json",
+    "api": "stopMusic",
+    "source": "fvtt-Macro-prod-couper-musique-zjm6sZoVCVCLBoa4.json",
+    "existing": true
+  },
+  {
+    "id": "Sejk5ElXWsPAWIRR",
+    "name": "PROD - Gestion MP",
+    "file": "private-messages.json",
+    "api": "openPrivateMessages",
+    "source": "fvtt-Macro-prod-gestion-mp-Sejk5ElXWsPAWIRR.json",
+    "existing": true
+  },
+  {
+    "id": "bORVFuQrRJmlzi1T",
+    "name": "PROD - Lumière",
+    "file": "light-picker.json",
+    "api": "openLightPicker",
+    "source": "fvtt-Macro-prod-lumiere-bORVFuQrRJmlzi1T.json",
+    "existing": true
+  },
+  {
+    "id": "mZckVWqQsnJ2hwFk",
+    "name": "PROD - Reset brouillard",
+    "file": "reset-fog.json",
+    "api": "resetFog",
+    "source": "fvtt-Macro-prod-reset-brouillard-mZckVWqQsnJ2hwFk.json",
+    "existing": true
+  },
+  {
+    "id": "TWrzZDmQOAwdEvr3",
+    "name": "PROD - Visuels MJ",
+    "file": "visuals.json",
+    "api": "openVisuals",
+    "source": "fvtt-Macro-prod-visuels-mj-TWrzZDmQOAwdEvr3.json",
+    "existing": true
+  },
+  {
+    "id": "zlFn7u7Xzgsjy00Y",
+    "name": "Régler les volumes",
+    "file": "volumes.json",
+    "api": "setVolumes",
+    "source": "fvtt-Macro-regler-les-volumes-zlFn7u7Xzgsjy00Y.json",
+    "existing": true
+  },
+  {
+    "id": "SmCloseMedia7xQ2",
+    "name": "PROD - Fermer visuels",
+    "file": "close-media.json",
+    "api": "closeSharedMedia",
+    "source": "OBS-09 — Share Media 2.13.14",
+    "existing": false
+  }
+]

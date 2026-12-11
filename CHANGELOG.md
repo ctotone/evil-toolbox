@@ -1,3 +1,34 @@
+## 1.7.0
+
+### OBS Utils et initialisation du World
+
+- Dépendances OBS Utils et Share Media requises ; profil et régie OBS ciblés sur OBS Utils 5.3.2.
+- Options Toolbox natives regroupées par catégorie, compte OBS exact, attribution automatique Observateur aux nouveaux Actors (sans rétrogradation), commande contextuelle Observateur et attribution globale Propriétaire explicite.
+- Création unique du compte OBS Joueur de confiance et de l'Actor `* Caméra OBS` compatible avec le système actif, token lié et masqué, 1,5 × 1,5 case, texture ×2, nom et ressources masqués.
+- Profil OBS de référence de 26 paramètres, initialisation protégée des Worlds, application/sauvegarde manuelle, suivi des Observateurs désactivé dans le profil embarqué.
+
+### Volet Toolbox et Console MJ
+
+- Nouvel onglet natif MJ dans la sidebar sous Actors, bloc OBS Stream Director avec boutons de suivi contextuels, pause, limitation de carte, joueur suivi et presets de scène.
+- Suivi du pion sélectionné ou du personnage assigné au joueur ; changement de joueur direct hors combat si le mode pion précis est actif.
+- Bloc Gestion partie : Amener ici, Stop musique, Reset brouillard, Éclair, Tic Tac, Fermer visuels ; icônes des macros, grille à deux colonnes.
+- Console MJ : ajout d'Amener ici et Fermer visuels dans PROD ; retrait des raccourcis Visuels MJ et MP MJ, qui restent accessibles ailleurs.
+- Fermeture des médias plein écran Share Media sur tous les clients connectés.
+
+### Macros et maintenance
+
+- Migration des 13 macros vers une API publique stable dans `scripts/macros/`, conservation des identifiants du pack, sources JSON versionnables et synchronisation DEV explicite.
+- Correction des volumes affichés (15 % musique, 60 % environnement/interface) via la conversion native Foundry.
+- Tic Tac conserve son UUID de playlist importée, workflow validé par l'utilisateur.
+- Nettoyage de l'ancien template d'options, du compendium non déclaré et des fichiers résiduels LevelDB non requis. Quatre compendiums actifs conservés ; fichiers de développement conservés dans la base complète.
+
+## 1.6.1
+
+- mise à jour du compendium `EVILBRAM - Playlists JDR` depuis le world Foundry dédié à la maintenance des compendiums Toolbox ;
+- ajout d’un dossier `Fantasy` ;
+- ajout de quatre playlists Fantasy : `Fantasy - Ambiance`, `Fantasy - Mystère`, `Fantasy - Tension` et `Fantasy - Combat` ;
+- aucun changement fonctionnel du code du module par rapport à la version 1.6.0.
+
 ## 1.6.0
 
 - ajout du compendium `EVILBRAM - Règles systèmes de jeu` (`JournalEntry`) dans le dossier de compendiums `EVILBRAM - Toolbox` ;

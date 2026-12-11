@@ -1,0 +1,13 @@
+{
+  "_id": "gsgYvGSxjg3eM8Da",
+  "name": "Amener ici",
+  "type": "script",
+  "img": "icons/svg/direction.svg",
+  "scope": "global",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "command": "const api = game.modules.get(\"evil-toolbox\")?.api;\nif (typeof api?.pullPlayers !== \"function\") return ui.notifications.error(\"Evil Toolbox : API indisponible.\");\nreturn await api.pullPlayers();",
+  "folder": null
+}

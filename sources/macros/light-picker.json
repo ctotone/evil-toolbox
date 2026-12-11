@@ -1,0 +1,12 @@
+{
+  "_id": "bORVFuQrRJmlzi1T",
+  "name": "PROD - Lumière",
+  "type": "script",
+  "img": "icons/svg/light.svg",
+  "scope": "global",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "command": "const api = game.modules.get(\"evil-toolbox\")?.api;\nif (typeof api?.openLightPicker !== \"function\") return ui.notifications.error(\"Evil Toolbox : API indisponible.\");\nreturn await api.openLightPicker({ token: typeof token !== \"undefined\" ? token : undefined });"
+}

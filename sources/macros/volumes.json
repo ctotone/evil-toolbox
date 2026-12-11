@@ -1,0 +1,12 @@
+{
+  "_id": "zlFn7u7Xzgsjy00Y",
+  "name": "Régler les volumes",
+  "type": "script",
+  "img": "icons/svg/sound.svg",
+  "scope": "global",
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "command": "const api = game.modules.get(\"evil-toolbox\")?.api;\nif (typeof api?.setVolumes !== \"function\") return ui.notifications.error(\"Evil Toolbox : API indisponible.\");\nreturn await api.setVolumes();"
+}

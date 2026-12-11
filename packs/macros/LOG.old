@@ -1,9 +1,0 @@
-2026/11/06-10:57:52.968 49c8 Recovering log #45
-2026/11/06-10:57:52.968 49c8 Recovering log #58
-2026/11/06-10:57:52.973 49c8 Delete type=0 #45
-2026/11/06-10:57:52.973 49c8 Delete type=0 #58
-2026/11/06-10:57:52.973 49c8 Delete type=3 #43
-2026/11/06-11:15:01.193 4540 Level-0 table #61: started
-2026/11/06-11:15:01.193 4540 Level-0 table #61: 0 bytes OK
-2026/11/06-11:15:01.196 4540 Delete type=0 #59
-2026/11/06-11:15:01.200 4540 Manual compaction at level-0 from '!macros!Dc9qysmn6xDbGIPZ' @ 72057594037927935 : 1 .. '!macros!zjm6sZoVCVCLBoa4' @ 0 : 0; will stop at (end)

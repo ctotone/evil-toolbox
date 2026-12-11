@@ -1,0 +1,12 @@
+{
+  "_id": "Dc9qysmn6xDbGIPZ",
+  "name": "FX - Météo",
+  "type": "script",
+  "img": "icons/svg/sun.svg",
+  "scope": "global",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "command": "const api = game.modules.get(\"evil-toolbox\")?.api;\nif (typeof api?.openWeather !== \"function\") return ui.notifications.error(\"Evil Toolbox : API indisponible.\");\nreturn await api.openWeather();"
+}

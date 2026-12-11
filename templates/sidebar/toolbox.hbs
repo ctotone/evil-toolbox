@@ -1,0 +1,45 @@
+<div class="evil-toolbox-sidebar-content">
+  <fieldset class="evil-toolbox-director-block">
+    <legend><i class="fa-solid fa-video" aria-hidden="true"></i> OBS Stream Director</legend>
+    {{#if available}}
+      <div class="evil-toolbox-director-row">
+        <button type="button" class="evil-toolbox-director-icon {{#if clamp}}is-active{{/if}}" data-director="clamp" aria-pressed="{{clamp}}" title="{{localize 'obs-utils.strings.limitCanvas'}}" aria-label="{{localize 'obs-utils.strings.limitCanvas'}}"><i class="fas fa-arrows-maximize" aria-hidden="true"></i></button>
+        <button type="button" class="evil-toolbox-director-icon {{#if paused}}is-active{{/if}}" data-director="pause" aria-pressed="{{paused}}" title="{{localize 'obs-utils.strings.pauseCameraTracking'}}" aria-label="{{localize 'obs-utils.strings.pauseCameraTracking'}}"><i class="fas fa-pause" aria-hidden="true"></i></button>
+        <select data-director="player" aria-label="{{localize 'EVIL_TOOLBOX.Director.Player'}}" title="{{localize 'EVIL_TOOLBOX.Director.Player'}}">
+          {{#unless hasTrackedUser}}<option value="" disabled selected>{{localize 'EVIL_TOOLBOX.Director.Player'}}</option>{{/unless}}
+          {{#each players}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+        </select>
+      </div>
+      <div class="evil-toolbox-director-section">{{#if combat}}{{localize 'EVIL_TOOLBOX.Director.Combat'}}{{else}}{{localize 'EVIL_TOOLBOX.Director.OutOfCombat'}}{{/if}}</div>
+      <div class="evil-toolbox-director-row evil-toolbox-director-modes">
+        {{#each modes}}<button type="button" class="evil-toolbox-director-icon {{#if selected}}is-active{{/if}}" data-director="mode" data-value="{{id}}" aria-pressed="{{selected}}" title="{{label}}" aria-label="{{label}}"><i class="{{icon}}" aria-hidden="true"></i></button>{{/each}}
+      </div>
+      {{#if pinnedName}}<div class="evil-toolbox-director-target"><i class="fa-solid fa-crosshairs" aria-hidden="true"></i> {{pinnedName}}</div>{{/if}}
+      {{#if presets.length}}
+        <div class="evil-toolbox-director-section evil-toolbox-director-presets-title" title="{{sceneName}}">{{localize 'EVIL_TOOLBOX.Director.Presets'}}</div>
+        <div class="evil-toolbox-director-presets">
+          {{#each presets}}
+            <button type="button" data-director="preset" data-value="{{id}}" title="{{name}}">
+              <i class="fas {{#if animated}}fa-film{{else}}fa-camera{{/if}}" aria-hidden="true"></i><span>{{name}}</span><i class="fas {{#if animated}}fa-play{{else}}fa-arrow-right{{/if}}" aria-hidden="true"></i>
+            </button>
+          {{/each}}
+        </div>
+      {{/if}}
+    {{else}}<p class="hint">{{message}}</p>{{/if}}
+  </fieldset>
+  {{#if partyActions.length}}
+    <fieldset class="evil-toolbox-party-block">
+      <legend><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> {{localize 'EVIL_TOOLBOX.Party.Title'}}</legend>
+      <div class="evil-toolbox-party-grid">
+        {{#each partyActions}}
+          <div class="evil-toolbox-party-item">
+            <button type="button" class="evil-toolbox-party-button" data-party-action="{{id}}" title="{{localize label}}" aria-label="{{localize label}}" {{#if disabled}}disabled{{/if}}>
+              <img src="{{img}}" alt="" aria-hidden="true">
+            </button>
+            <span class="evil-toolbox-party-label">{{localize label}}</span>
+          </div>
+        {{/each}}
+      </div>
+    </fieldset>
+  {{/if}}
+</div>

@@ -1,0 +1,12 @@
+{
+  "_id": "TWrzZDmQOAwdEvr3",
+  "name": "PROD - Visuels MJ",
+  "type": "script",
+  "img": "icons/svg/levels.svg",
+  "scope": "global",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "command": "const api = game.modules.get(\"evil-toolbox\")?.api;\nif (typeof api?.openVisuals !== \"function\") return ui.notifications.error(\"Evil Toolbox : API indisponible.\");\nreturn await api.openVisuals();"
+}

@@ -1,0 +1,12 @@
+{
+  "_id": "mZckVWqQsnJ2hwFk",
+  "name": "PROD - Reset brouillard",
+  "type": "script",
+  "img": "icons/svg/acid.svg",
+  "scope": "global",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "command": "const api = game.modules.get(\"evil-toolbox\")?.api;\nif (typeof api?.resetFog !== \"function\") return ui.notifications.error(\"Evil Toolbox : API indisponible.\");\nreturn await api.resetFog();"
+}

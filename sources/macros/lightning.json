@@ -1,0 +1,12 @@
+{
+  "_id": "LD2NW8dH1bXhpGx7",
+  "name": "FX - Éclair",
+  "type": "script",
+  "img": "icons/svg/lightning.svg",
+  "scope": "global",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "command": "const api = game.modules.get(\"evil-toolbox\")?.api;\nif (typeof api?.playLightning !== \"function\") return ui.notifications.error(\"Evil Toolbox : API indisponible.\");\nreturn await api.playLightning();"
+}

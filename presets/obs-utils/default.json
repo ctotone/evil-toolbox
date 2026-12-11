@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "obsUtilsVersion": "5.3.2",
+  "settings": {
+    "frameMargin": 3,
+    "closestView": 30,
+    "widestView": 65,
+    "clampCanvas": true,
+    "defaultOutOfCombat": "trackall",
+    "defaultInCombat": "trackone",
+    "cameraTrackingMode": "smooth",
+    "cameraSmoothing": 1500,
+    "cameraEasing": "easeOutCosine",
+    "trackObserverTokens": false,
+    "popupCloseDelay": 10,
+    "showTrackerInCombat": false,
+    "showAV": false,
+    "showUserConfig": false,
+    "fixedPopups": false,
+    "fixedPopupX": 1000,
+    "fixedPopupY": 1000,
+    "fixedPopupWidth": 1000,
+    "fixedPopupHeight": 800,
+    "forceStreamPageOBSMode": false,
+    "showChatNotificationsOnCanvas": false,
+    "leftAlignChatNotifications": false,
+    "showDirectorInOBSMode": false,
+    "diceSoNice": true,
+    "diceSoNiceOverlayWidth": 500,
+    "diceSoNiceOverlayHeight": 500
+  }
+}

@@ -1,7 +1,3 @@
-2026/11/07-14:39:39.301 41b8 Recovering log #88
-2026/11/07-14:39:39.303 41b8 Delete type=0 #88
-2026/11/07-14:39:39.303 41b8 Delete type=3 #86
-2026/11/07-14:40:30.951 4844 Level-0 table #93: started
-2026/11/07-14:40:30.952 4844 Level-0 table #93: 0 bytes OK
-2026/11/07-14:40:30.952 4844 Delete type=0 #91
-2026/11/07-14:40:30.955 4844 Manual compaction at level-0 from '!playlists!22GRsT8M8UoVc5CS' @ 72057594037927935 : 1 .. '!playlists.sounds!I0K2Af6SnlEmXQmx.zgFzYWIWwdmS4Pxa' @ 0 : 0; will stop at (end)
+2026/12/11-16:03:58.164 120c Recovering log #362
+2026/12/11-16:03:58.169 120c Delete type=0 #362
+2026/12/11-16:03:58.169 120c Delete type=3 #360

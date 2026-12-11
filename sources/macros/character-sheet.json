@@ -1,0 +1,12 @@
+{
+  "_id": "iACsTcQidqxmqzUa",
+  "name": "Afficher fiche personnage",
+  "type": "script",
+  "img": "icons/environment/people/group.webp",
+  "scope": "global",
+  "ownership": {
+    "default": 2
+  },
+  "flags": {},
+  "command": "const api = game.modules.get(\"evil-toolbox\")?.api;\nif (typeof api?.openCharacterSheet !== \"function\") return ui.notifications.error(\"Evil Toolbox : API indisponible.\");\nreturn await api.openCharacterSheet();"
+}
