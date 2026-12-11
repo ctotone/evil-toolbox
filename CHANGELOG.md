@@ -1,3 +1,12 @@
+## 1.7.1
+
+### Rendu OBS
+
+- Ajout de réglages pour les notifications de chat natives sur `/game`, réservés au compte OBS. Par défaut : 8 s de pleine visibilité, 3 s de fondu et 1 s de marge transparente avant la suppression par Foundry.
+- Ajout de décalages horizontaux et verticaux en pixels, appliqués au bloc de notifications. Les deux valeurs sont à zéro par défaut pour conserver sa position native.
+- Ajout d’un champ de CSS personnalisé, activé par défaut avec les règles de masquage de référence. Son interrupteur est indépendant de celui des notifications. Le CSS libre est chargé après le CSS des notifications.
+- Les réglages sont enregistrés par World et s’appliquent après rechargement du client OBS. La vue `/stream` et les autres comptes conservent leur rendu.
+
 ## 1.7.0
 
 ### OBS Utils et initialisation du World

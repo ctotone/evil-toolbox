@@ -5,10 +5,13 @@ import { confirmGlobalOwner } from "../obs-utils/permissions.mjs";
 import { registerProfileSettings, registerProfileLifecycle, confirmApplyProfile, confirmSaveProfile } from "../obs-utils/profile.mjs";
 
 import { registerBootstrapSettings, registerBootstrapLifecycle } from "../obs-utils/bootstrap.mjs";
+import { OBS_NOTIFICATION_SETTINGS, OBS_CUSTOM_CSS_SETTINGS, registerAppearanceSettings, applyObsAppearance } from "../obs-utils/appearance.mjs";
 
 const PREFIX = "EVIL_TOOLBOX.Options";
 const categories = [
-  { id: "obs", title: `${PREFIX}.ObsSection`, settings: [AUTO_OWNER_SETTING] }
+  { id: "obs", title: `${PREFIX}.ObsSection`, settings: [AUTO_OWNER_SETTING] },
+  { id: "obs-notifications", title: "EVIL_TOOLBOX.OBSAppearance.Notifications", settings: OBS_NOTIFICATION_SETTINGS },
+  { id: "obs-css", title: "EVIL_TOOLBOX.OBSAppearance.CustomCss", settings: OBS_CUSTOM_CSS_SETTINGS }
 ];
 
 // Move the native form groups, never recreate the inputs: Foundry retains
@@ -97,8 +100,10 @@ Hooks.once("init", () => {
   });
   registerProfileSettings();
   registerBootstrapSettings();
+  registerAppearanceSettings();
 });
 
 registerBootstrapLifecycle();
 registerProfileLifecycle();
+Hooks.once("ready", applyObsAppearance);
 Hooks.on("renderSettingsConfig", (_app, root) => groupToolboxSettings(root));

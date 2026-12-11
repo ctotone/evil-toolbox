@@ -3,18 +3,113 @@ import assert from 'node:assert/strict';
 const hooks = new Map();
 globalThis.Hooks = {once: (name, fn) => hooks.set(name, fn), on: (name, fn) => hooks.set(name, fn)};
 const { groupToolboxSettings } = await import('../scripts/options/main.mjs');
+const registrations = [];
 
 test('native world setting keeps its existing key, default and scope, no popup', () => {
-  const registrations = [];
   globalThis.game = {settings: {register: (...args) => registrations.push(args)}};
+  class Field {
+    constructor(options) { this.options = options; }
+  }
+  globalThis.foundry = {data: {fields: {NumberField: Field, StringField: Field}}};
   hooks.get('init')();
-  assert.equal(registrations.length, 4);
-  assert.deepEqual(registrations.slice(1).map(r=>[r[1],r[2].scope,r[2].config]), [["obsProfileState","world",false],["obsProfileBackup","world",false],["obsEnvironmentInitialized","world",false]]);
+  assert.equal(registrations.length, 12);
+  assert.deepEqual(registrations.slice(1, 4).map(r=>[r[1],r[2].scope,r[2].config]), [["obsProfileState","world",false],["obsProfileBackup","world",false],["obsEnvironmentInitialized","world",false]]);
   const [namespace, key, config] = registrations[0];
   assert.equal(namespace, 'evil-toolbox'); assert.equal(key, 'obsAutoOwner');
   assert.equal(config.scope, 'world'); assert.equal(config.default, true);
   assert.equal(config.type, Boolean); assert.equal(config.config, true);
   assert.equal(typeof hooks.get('renderSettingsConfig'), 'function');
+});
+
+function appearanceClient({
+  path = '/foundry/game', account = 'obs', active = true, nativeNotifications = true,
+  changes = {}
+} = {}) {
+  const styles = new Map();
+  class ChatLog {
+    static NOTIFY_DURATION = 5000;
+  }
+  const settings = new Map(registrations.map(([, key, config]) => [key, config.default]));
+  for (const [key, value] of Object.entries(changes)) settings.set(key, value);
+
+  globalThis.location = {pathname: path};
+  globalThis.foundry = {applications: {sidebar: {tabs: {ChatLog}}}};
+  globalThis.document = {
+    getElementById: id => styles.get(id),
+    createElement: () => ({remove() { styles.delete(this.id); }}),
+    head: {append: style => styles.set(style.id, style)}
+  };
+  globalThis.game = {
+    user: {id: account},
+    users: {contents: [{id: 'obs', name: 'OBS', isGM: false}]},
+    modules: new Map([['obs-utils', {active}]]),
+    settings: {
+      settings: new Map([['obs-utils.showChatNotificationsOnCanvas', {}]]),
+      get: (namespace, key) => namespace === 'obs-utils' ? nativeNotifications : settings.get(key)
+    }
+  };
+  hooks.get('ready')();
+  return {styles, ChatLog};
+}
+
+test('OBS game applies the 8/3/1 timing with no offset by default', () => {
+  const {styles, ChatLog} = appearanceClient();
+  assert.equal(ChatLog.NOTIFY_DURATION, 12000);
+  assert.deepEqual([...styles.keys()], ['evil-toolbox-obs-notifications', 'evil-toolbox-obs-custom-css']);
+  const css = styles.get('evil-toolbox-obs-notifications').textContent;
+  assert.match(css, /3s ease-in-out 8s both/);
+  assert.doesNotMatch(css, /(?:left|top):/);
+});
+
+test('a saved CSS opt-out overrides the default', () => {
+  const {styles} = appearanceClient({changes: {obsCustomCssEnabled: false}});
+  assert.deepEqual([...styles.keys()], ['evil-toolbox-obs-notifications']);
+});
+
+test('instant fade, signed offsets and custom CSS use separate styles in order', () => {
+  const changes = {
+    obsNotificationFade: 0, obsNotificationX: -20, obsNotificationY: 15,
+    obsCustomCssEnabled: true
+  };
+  const {styles, ChatLog} = appearanceClient({changes});
+  assert.equal(ChatLog.NOTIFY_DURATION, 9000);
+  assert.deepEqual([...styles.keys()], ['evil-toolbox-obs-notifications', 'evil-toolbox-obs-custom-css']);
+  const css = styles.get('evil-toolbox-obs-notifications').textContent;
+  assert.match(css, /0s step-end 8s both/);
+  assert.match(css, /left: -20px !important/);
+  assert.match(css, /top: 15px !important/);
+  assert.match(styles.get('evil-toolbox-obs-custom-css').textContent, /#smalltime-app/);
+  hooks.get('ready')();
+  assert.equal(styles.size, 2);
+});
+
+test('a negative Y moves the native panel up without changing X', () => {
+  const {styles} = appearanceClient({changes: {obsNotificationY: -80}});
+  const css = styles.get('evil-toolbox-obs-notifications').textContent;
+  assert.match(css, /top: -80px !important/);
+  assert.doesNotMatch(css, /left:/);
+});
+
+test('CSS remains independent of native notifications and the Toolbox switch', () => {
+  const cases = [
+    {nativeNotifications: false},
+    {changes: {obsNotificationsEnabled: false}},
+    {changes: {obsNotificationVisible: 0, obsNotificationFade: 0, obsNotificationTail: 0}}
+  ];
+  for (const config of cases) {
+    const changes = {...config.changes, obsCustomCssEnabled: true};
+    const {styles, ChatLog} = appearanceClient({...config, changes});
+    assert.equal(ChatLog.NOTIFY_DURATION, 5000);
+    assert.deepEqual([...styles.keys()], ['evil-toolbox-obs-custom-css']);
+  }
+});
+
+test('no timing or CSS changes on stream, other users or without OBS Utils', () => {
+  for (const config of [{path: '/foundry/stream'}, {account: 'player'}, {account: 'gm'}, {active: false}]) {
+    const {styles, ChatLog} = appearanceClient({...config, changes: {obsCustomCssEnabled: true}});
+    assert.equal(ChatLog.NOTIFY_DURATION, 5000);
+    assert.equal(styles.size, 0);
+  }
 });
 
 // Minimal DOM fixture to verify moving the original field, not replacing it.

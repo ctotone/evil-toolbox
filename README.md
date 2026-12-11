@@ -1,6 +1,6 @@
 # Evilbram Toolbox
 
-Version : 1.7.0
+Version : 1.7.1
 
 Identifiant technique : `evil-toolbox`
 
@@ -177,7 +177,7 @@ Le compendium `EVILBRAM - Règles systèmes de jeu` est rangé dans le dossier `
 
 ## Statut
 
-Version 1.7.0 : intégration OBS Utils, initialisation OBS, onglet Toolbox, migration des 13 macros vers l’API et fermeture des médias Share Media. Les autres fonctionnalités et les quatre compendiums actifs sont conservés.
+Version 1.7.1 : personnalisation des notifications de chat et du CSS dans les options Toolbox, sur `/game` pour le compte OBS. Enregistre les réglages, puis recharge le client OBS pour les appliquer.
 
 ### Messages privés — 1.5.2
 
