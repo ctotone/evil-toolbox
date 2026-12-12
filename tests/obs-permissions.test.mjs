@@ -28,10 +28,12 @@ test('auto OFF, player, secondary GM and missing OBS do not mutate', async()=>{
     const c=ctx(options), a=c.actors.contents[0]; await handleActorCreated(a,c); assert.equal(a.changes.length,0);
   }
 });
-test('imports / multiple world actors are handled separately; existing owner skipped',async()=>{
-  const actors=[actor('pj'),actor('pnj'),actor('import'),actor('existing',{default:0,'obs-id':3})];const c=ctx({actors});
-  await Promise.all(actors.map(a=>handleActorCreated(a,c)));
+test('new imports and duplicates carrying Owner are set to Observer; existing actors are untouched',async()=>{
+  const actors=[actor('pj'),actor('pnj'),actor('import',{default:0,'obs-id':3,other:3}),actor('existing',{default:0,'obs-id':3})];const c=ctx({actors});
+  await Promise.all(actors.slice(0,3).map(a=>handleActorCreated(a,c)));
   assert.deepEqual(actors.map(a=>a.changes.length),[1,1,1,0]);
+  assert.deepEqual(actors.map(a=>a.ownership['obs-id']),[2,2,2,3]);
+  assert.deepEqual(actors[2].ownership,{default:0,'obs-id':2,other:3});
 });
 test('excludes packs, embedded, synthetic, invalid and non-World documents',async()=>{
   const actors=[actor('pack',{}, {pack:'test.pack'}), actor('compendium',{}, {inCompendium:true}), actor('parent',{}, {parent:{}}), actor('embedded',{}, {isEmbedded:true}),actor('token',{}, {isToken:true})];const c=ctx({actors});
@@ -75,10 +77,26 @@ test('bulk confirmation cancel does not write; confirm updates and reports',asyn
   await confirmGlobalOwner();assert.equal(writes,0);accept=true;await confirmGlobalOwner();assert.equal(writes,1);assert.equal(messages.at(-1).updated,1);
 });
 
-test('automatic Observer never demotes explicit owners including the camera',async()=>{
+test('automatic Observer is exact for new actors except the dedicated camera',async()=>{
   const actors=[actor('camera',{default:0,'obs-id':3},{flags:{'evil-toolbox':{obsCamera:true}}}),actor('pc',{default:0,'obs-id':3}),actor('observed',{default:0,'obs-id':2}),actor('npc',{default:0})];
   const c=ctx({actors});
   for(const a of actors) await handleActorCreated(a,c);
-  assert.deepEqual(actors.map(a=>a.ownership['obs-id']),[3,3,2,2]);
-  assert.deepEqual(actors.map(a=>a.changes.length),[0,0,0,1]);
+  assert.deepEqual(actors.map(a=>a.ownership['obs-id']),[3,2,2,2]);
+  assert.deepEqual(actors.map(a=>a.changes.length),[0,1,0,1]);
+});
+
+
+test('new actors with inherited permissions receive explicit Observer without changing default', async()=>{
+  const actors=[actor('owner-default',{default:3,other:1}),actor('inherit',{default:3,'obs-id':-1}),actor('observer-default',{default:2})];
+  const c=ctx({actors});
+  for(const a of actors) await handleActorCreated(a,c);
+  assert.deepEqual(actors.map(a=>a.ownership),[{default:3,other:1,'obs-id':2},{default:3,'obs-id':2},{default:2,'obs-id':2}]);
+});
+test('manual Owner assigned after creation is not changed by ready or updateActor hooks',async()=>{
+  const c=ctx(),a=c.actors.contents[0];
+  await handleActorCreated(a,c);
+  await a.update({'ownership.obs-id':3});
+  assert.equal(hooks.has('ready'),false);
+  assert.equal(hooks.has('updateActor'),false);
+  assert.equal(a.ownership['obs-id'],3);
 });

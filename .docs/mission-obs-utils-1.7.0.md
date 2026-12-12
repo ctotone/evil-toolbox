@@ -177,3 +177,10 @@ try {
 - 100/100 tests Node (`node --test tests/*.test.mjs`), 41 fichiers JS/MJS sans erreur de syntaxe, JSON valides, parité des clés FR/EN et 21 chemins du manifeste présents.
 - 130 fichiers d’origine → 106 fichiers conservés : 24 retraits (12 éléments obsolètes, 12 traces LevelDB). Les seuls fichiers modifiés sont `module.json`, `README.md`, `CHANGELOG.md` et ce document. Aucun fichier de code métier modifié. Les fichiers actifs des quatre packs sont identiques à l’archive source ; les fichiers CURRENT pointent vers des manifestes présents. Lecture du SST macros : 13 identifiants, noms et commandes correspondent exactement aux sources ; seules les deux permissions locales documentées diffèrent.
 - Recette finale : installer sur dossier vide, démarrer Foundry V14, vérifier version 1.7.0, les quatre compendiums, les deux blocs Toolbox, la Console MJ, et les fonctions joueur. Exécuter le retrait ciblé des permissions locales avant publication ; arrêter le serveur proprement. Aucune nouvelle archive à renvoyer à l’assistant. Aucun test runtime, aucun push ni publication réalisés ici.
+
+
+### Correctif sur la base 1.7.1 — permission OBS à la création
+
+- L’archive 1.7.1 attribuait déjà au minimum Observateur ; le hook `createActor` conservait les droits supérieurs explicites ou hérités. Le correctif attribue désormais exactement Observateur aux nouveaux Actors World, y compris importés/dupliqués. Aucun balayage des Actors existants, aucune migration, aucune modification à l’édition ultérieure d’un Actor.
+- La caméra marquée `obsCamera` conserve son traitement dédié ; les fonctions manuelles, les autres permissions, la clé de réglage `obsAutoOwner` et le profil OBS Utils (dont `trackObserverTokens: false`) restent inchangés.
+- Recette : créer un Actor ordinaire et dupliquer un Actor Propriétaire OBS, vérifier Observateur ; attribuer ensuite manuellement Propriétaire à OBS et vérifier la persistance après rechargement. Contrôler que les Actors antérieurs et la caméra n’ont pas changé.

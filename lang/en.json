@@ -46,7 +46,7 @@
   "EVIL_TOOLBOX.Options.SourceMissing": "No user named exactly OBS. No permissions will be granted.",
   "EVIL_TOOLBOX.Options.SourceInvalid": "Ambiguous OBS account or GM account: no permissions will be granted.",
   "EVIL_TOOLBOX.Options.AutoOwner": "Automatically grant Observer permissions",
-  "EVIL_TOOLBOX.Options.AutoOwnerHint": "Grants at least Observer permissions to the OBS account when a World Actor is created. Existing Owner permissions are preserved. Disabling does not revoke permissions.",
+  "EVIL_TOOLBOX.Options.AutoOwnerHint": "Explicitly grants Observer permission to the OBS account when a World Actor is created, imported or duplicated, except for the dedicated OBS camera. Existing Actors and subsequent manual permission changes are unaffected.",
   "EVIL_TOOLBOX.Options.SourceExact": "Account detected by exact name OBS.",
   "EVIL_TOOLBOX.OBS.Observer": "OBS Observer",
   "EVIL_TOOLBOX.OBS.ObserverGranted": "OBS now has at least Observer permission on this Actor.",

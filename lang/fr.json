@@ -46,7 +46,7 @@
   "EVIL_TOOLBOX.Options.SourceMissing": "Aucun utilisateur nommé exactement OBS. Aucune attribution de permission.",
   "EVIL_TOOLBOX.Options.SourceInvalid": "Compte OBS ambigu ou MJ : aucune attribution de permission.",
   "EVIL_TOOLBOX.Options.AutoOwner": "Attribution automatique des droits Observateur",
-  "EVIL_TOOLBOX.Options.AutoOwnerHint": "Accorde au minimum les droits Observateur au compte OBS lors de la création d’un Actor du World. Les droits Propriétaire existants sont conservés. La désactivation ne retire aucun droit.",
+  "EVIL_TOOLBOX.Options.AutoOwnerHint": "Attribue explicitement les droits Observateur au compte OBS lors de la création, de l’import ou de la duplication d’un Actor du World, sauf la caméra OBS dédiée. Aucun changement sur les Actors déjà présents ; les attributions manuelles ultérieures sont conservées.",
   "EVIL_TOOLBOX.Options.SourceExact": "Compte détecté par son nom exact OBS.",
   "EVIL_TOOLBOX.OBS.Observer": "OBS Observateur",
   "EVIL_TOOLBOX.OBS.ObserverGranted": "OBS dispose maintenant au moins du droit Observateur sur cet Actor.",

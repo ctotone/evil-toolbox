@@ -1,4 +1,5 @@
 import { resolveObsAccount, isObsAutoOwnerEnabled } from "./config.mjs";
+import { isCameraActor } from "./bootstrap.mjs";
 
 const PREFIX = "EVIL_TOOLBOX.OBS";
 const inFlight = new Set();
@@ -10,7 +11,7 @@ export function isWorldActor(actor, context = globalThis.game) {
 }
 
 // A differential update changes only the spectator's entry, never the default
-// or another user's permission. Owner is explicit; Observer never demotes.
+// or another user's permission. Manual Owner is explicit; manual Observer never demotes.
 export function permissionUpdate(actor, user, level) {
   const { OWNER, OBSERVER, INHERIT, NONE } = levels();
   const explicit = actor.ownership?.[user.id];
@@ -33,10 +34,19 @@ export async function grantObsPermission(actor, level, context = globalThis.game
 
 export async function handleActorCreated(actor, context = globalThis.game) {
   if (!context?.user?.isGM || !context.user.isActiveGM || !isWorldActor(actor, context)) return;
-  if (!isObsAutoOwnerEnabled(context) || inFlight.has(actor.id)) return;
+  if (!isObsAutoOwnerEnabled(context) || isCameraActor(actor) || inFlight.has(actor.id)) return;
   inFlight.add(actor.id);
-  try { return await grantObsPermission(actor, levels().OBSERVER, context); }
-  finally { inFlight.delete(actor.id); }
+  try {
+    // New World Actors only: set an explicit Observer entry even when an
+    // imported/duplicated Actor carries Owner or inherits it from default.
+    // Existing Actors and the dedicated camera are not modified by this hook.
+    const { user, source } = resolveObsAccount(context);
+    if (!user) return { status: source };
+    const observer = levels().OBSERVER;
+    if (actor.ownership?.[user.id] === observer) return { status: "unchanged", user };
+    await actor.update({ [`ownership.${user.id}`]: observer });
+    return { status: "updated", user };
+  } finally { inFlight.delete(actor.id); }
 }
 
 export function planGlobalOwner(context = globalThis.game) {
