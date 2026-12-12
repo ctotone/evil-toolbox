@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { availability, directorContext, executeDirector, readPresets, IC, OOC, DIRECTOR_KEYS } from '../scripts/obs-utils/director.mjs';
+import { availability, directorContext, executeDirector, readPresets, restoreSceneTracking, IC, OOC, DIRECTOR_KEYS } from '../scripts/obs-utils/director.mjs';
 function fixture() {
   const writes = [], plays = [];
   const values = {clampCanvas:true, pauseCameraTracking:false, trackedUser:'p', defaultInCombat:'trackone', defaultOutOfCombat:'trackall', levelPins:{s:{level:'a',levelToken:'q'}, other:{trackedToken:'other'}}, obsModeUser:'obs'};
@@ -8,9 +8,30 @@ function fixture() {
   const api = {getDirectorState:()=>({isInCombat:g.combat,activeTrackingMode:values[g.combat?'defaultInCombat':'defaultOutOfCombat']}),setTrackingMode:async(slot,v)=>g.settings.set('obs-utils',slot==='inCombat'?'defaultInCombat':'defaultOutOfCombat',v),playPreset:p=>plays.push(p)};
   const mod={active:true,version:'5.3.2',api};g.modules=new Map([['obs-utils',mod]]);
   const presets=[{id:'static',name:'Static',x:10,y:20,scale:1},{id:'anim',name:'Animated',keyframes:[{time:0,x:1,y:2,scale:1,easing:'linear'}],loop:'restart'}];
-  const c={scene:{id:'s',name:'Scene',tokens:new Map([['t',{id:'t',name:'Camera'}],['u',{id:'u',name:'Other'}]]),getFlag:(ns,k)=>JSON.stringify({version:1,presets})},tokens:{controlled:[{id:'t'}]}};
+  let tracking;
+  const c={scene:{id:'s',name:'Scene',tokens:new Map([['t',{id:'t',name:'Camera'}],['u',{id:'u',name:'Other'}]]),getFlag:ns=>ns==='obs-utils'?JSON.stringify({version:1,presets}):tracking,setFlag:async(ns,key,value)=>{tracking=value;}},tokens:{controlled:[{id:'t'}]}};
   return {g,c,values,writes,plays,presets,mod};
 }
+test('returning to a scene restores its mode and target; a new scene uses trackall', async () => {
+  const {g,c,values} = fixture();
+  g.user.isActiveGM = true;
+  const firstScene = c.scene;
+  await executeDirector('mode', 'trackToken', g, c);
+  c.scene = {id:'new', getFlag:()=>undefined};
+  await restoreSceneTracking(g,c);
+  assert.equal(values.defaultOutOfCombat, 'trackall');
+  assert.equal(values.defaultInCombat, 'trackall');
+  assert.equal(values.trackedUser, '');
+  c.scene = firstScene;
+  await restoreSceneTracking(g,c);
+  assert.equal(values.defaultOutOfCombat, 'trackToken');
+  assert.equal(values.levelPins.s.trackedToken, 't');
+  assert.equal(values.trackedUser, 'p');
+  firstScene.tokens.delete('t');
+  await restoreSceneTracking(g,c);
+  assert.equal(values.defaultOutOfCombat, 'trackall');
+  assert.equal(directorContext(g,c).modes.find(mode=>mode.id==='birdseye').icon, 'fa-solid fa-expand');
+});
 test('OOC modes, selected native setting, icons and non-GM users',()=>{const {g,c}=fixture();const x=directorContext(g,c);assert.deepEqual(x.modes.map(m=>m.id),OOC);assert.equal(x.modes[0].selected,true);assert.equal(x.modes[1].icon,'fa-solid fa-crosshairs');assert.deepEqual(x.players.map(u=>u.id),['p','obs']);assert.equal(x.players[0].selected,true);});
 test('combat modes reflect native state and do not modify OOC',async()=>{const {g,c,values}=fixture();g.combat=true;assert.deepEqual(directorContext(g,c).modes.map(m=>m.id),IC);await executeDirector('mode','birdseye',g,c);assert.equal(values.defaultInCombat,'birdseye');assert.equal(values.defaultOutOfCombat,'trackall');});
 test('mode changes out of combat preserve in-combat slot',async()=>{const {g,c,values}=fixture();await executeDirector('mode','cloneDM',g,c);assert.equal(values.defaultOutOfCombat,'cloneDM');assert.equal(values.defaultInCombat,'trackone');});

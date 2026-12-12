@@ -1,5 +1,9 @@
-// OBS Utils 5.3.2 bridge. Keep the native world settings as the sole source of truth.
+// OBS Utils 5.3.2 bridge. Native settings drive the active view.
+import { PACKAGE_ID } from "./config.mjs";
+
 const NS = "obs-utils";
+const SCENE_TRACKING = "obsSceneTracking";
+const DEFAULT_MODE = "trackall";
 export const VERIFIED_VERSION = "5.3.2";
 export const DIRECTOR_KEYS = new Set(["clampCanvas", "pauseCameraTracking", "trackedUser", "defaultInCombat", "defaultOutOfCombat", "levelPins", "obsModeUser"]);
 const modes = {
@@ -8,7 +12,7 @@ const modes = {
   trackPlayerOwned: ["fa-solid fa-people-group", "trackPlayerOwned"],
   trackToken: ["fa-solid fa-crosshairs", "trackToken"],
   cloneDM: ["fa-solid fa-dice-d20", "cloneDM"],
-  birdseye: ["fa-solid fa-bird", "birdseye"]
+  birdseye: ["fa-solid fa-expand", "birdseye"]
 };
 export const IC = ["trackall", "trackone", "trackPlayerOwned", "cloneDM", "birdseye"];
 export const OOC = ["trackall", "trackToken", "cloneDM", "birdseye"];
@@ -64,6 +68,32 @@ async function pinToken(g, sceneId, tokenId) {
   all[sceneId] = { ...(all[sceneId] ?? {}), trackedToken: tokenId };
   await write(g, "levelPins", all);
 }
+async function saveSceneTracking(scene, changes) {
+  if (!scene) return;
+  const saved = scene.getFlag(PACKAGE_ID, SCENE_TRACKING);
+  await scene.setFlag(PACKAGE_ID, SCENE_TRACKING, { ...saved, ...changes });
+}
+
+export async function restoreSceneTracking(g = globalThis.game, c = globalThis.canvas) {
+  if (!g?.user?.isActiveGM || availability(g)) return;
+  const scene = c?.scene;
+  if (!scene) return;
+  const saved = scene.getFlag(PACKAGE_ID, SCENE_TRACKING) ?? {};
+  const api = g.modules.get(NS).api;
+  const player = Array.from(g.users ?? []).find(user => !user.isGM && user.id === saved.trackedUser);
+  const trackedUser = player?.id ?? "";
+  if (read(g, "trackedUser") !== trackedUser) await write(g, "trackedUser", trackedUser);
+  if (c.scene?.id !== scene.id) return;
+
+  const pin = read(g, "levelPins")?.[scene.id]?.trackedToken;
+  const outOfCombat = OOC.includes(saved.outOfCombat)
+    && (saved.outOfCombat !== "trackToken" || scene.tokens?.has(pin)) ? saved.outOfCombat : DEFAULT_MODE;
+  const inCombat = IC.includes(saved.inCombat) ? saved.inCombat : DEFAULT_MODE;
+  if (read(g, "defaultOutOfCombat") !== outOfCombat) await api.setTrackingMode("outOfCombat", outOfCombat);
+  if (c.scene?.id !== scene.id) return;
+  if (read(g, "defaultInCombat") !== inCombat) await api.setTrackingMode("inCombat", inCombat);
+}
+
 export async function executeDirector(action, value, g = globalThis.game, c = globalThis.canvas) {
   const unavailable = availability(g);
   if (unavailable) fail(g, unavailable);
@@ -74,24 +104,26 @@ export async function executeDirector(action, value, g = globalThis.game, c = gl
     case "player": {
       const player = Array.from(g.users).find(u => !u.isGM && u.id === value);
       if (!player) fail(g, "InvalidPlayer");
-      const sceneId = c?.scene?.id;
+      const scene = c?.scene;
       const before = api.getDirectorState();
       await write(g, "trackedUser", value);
       // A dropdown change explicitly targets that player, not the canvas selection.
       // Preserve the existing pin if the player has no token on this scene.
       const state = api.getDirectorState();
-      if (before.isInCombat || before.activeTrackingMode !== "trackToken" ||
-          state.isInCombat || state.activeTrackingMode !== "trackToken" ||
-          !sceneId || c?.scene?.id !== sceneId || read(g, "trackedUser") !== value) return;
-      const target = playerToken(c.scene, player);
-      if (target?.id) await pinToken(g, sceneId, target.id);
+      if (!scene || c?.scene?.id !== scene.id || read(g, "trackedUser") !== value) return;
+      if (!before.isInCombat && before.activeTrackingMode === "trackToken"
+        && !state.isInCombat && state.activeTrackingMode === "trackToken") {
+        const target = playerToken(scene, player);
+        if (target?.id) await pinToken(g, scene.id, target.id);
+      }
+      await saveSceneTracking(scene, { trackedUser: value });
       return;
     }
     case "mode": {
+      const scene = c?.scene;
       const combat = !!api.getDirectorState().isInCombat;
       if (!(combat ? IC : OOC).includes(value)) fail(g, "InvalidMode");
       if (value === "trackToken") {
-        const scene = c?.scene;
         if (!scene?.id || !scene.tokens) return;
         // A controlled token takes precedence, even if several are selected.
         let target = (c.tokens?.controlled ?? [])
@@ -108,7 +140,10 @@ export async function executeDirector(action, value, g = globalThis.game, c = gl
         await pinToken(g, sceneId, target.id);
         if (c.scene?.id !== sceneId || api.getDirectorState().isInCombat) return;
       }
-      return api.setTrackingMode(combat ? "inCombat" : "outOfCombat", value);
+      const slot = combat ? "inCombat" : "outOfCombat";
+      await api.setTrackingMode(slot, value);
+      await saveSceneTracking(scene, { [slot]: value, trackedUser: read(g, "trackedUser") });
+      return;
     }
     case "preset": {
       const p = readPresets(c?.scene).find(p => p.id === value);

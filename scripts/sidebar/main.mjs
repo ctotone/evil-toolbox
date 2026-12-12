@@ -1,8 +1,19 @@
-import { DIRECTOR_KEYS, directorContext, executeDirector } from "../obs-utils/director.mjs";
+import { DIRECTOR_KEYS, directorContext, executeDirector, restoreSceneTracking } from "../obs-utils/director.mjs";
 import { partyContext, executePartyAction } from "./party.mjs";
 const TAB = "evil-toolbox";
 const instances = new Set();
 let scheduled = false;
+let directorQueue = Promise.resolve();
+let lastSceneId;
+
+function queueDirectorAction(sceneId, action) {
+  const run = directorQueue.then(() => {
+    if (globalThis.canvas?.scene?.id === sceneId) return action();
+  });
+  directorQueue = run.catch(() => {});
+  return run;
+}
+
 function refresh() {
   if (scheduled) return;
   scheduled = true;
@@ -40,7 +51,9 @@ Hooks.once("init", () => {
         if (control.disabled || this._directorBusy) return;
         this._directorBusy = true;
         control.disabled = true;
-        try { await executeDirector(action, value); }
+        try {
+          await queueDirectorAction(globalThis.canvas?.scene?.id, () => executeDirector(action, value));
+        }
         catch (error) { ui.notifications.warn(error.message); console.warn("evil-toolbox | Director action", error); }
         finally { this._directorBusy = false; control.disabled = false; refresh(); }
       };
@@ -76,6 +89,13 @@ Hooks.once("init", () => {
   CONFIG.ui.sidebar.TABS = insertTab(CONFIG.ui.sidebar.TABS, TAB, { gmOnly: true, icon: "fa-solid fa-screwdriver-wrench", tooltip: "EVIL_TOOLBOX.Director.Tab" });
 });
 Hooks.once("ready", refresh);
+Hooks.on("canvasReady", canvas => {
+  const sceneId = canvas.scene?.id;
+  if (!game.user?.isActiveGM || !sceneId || sceneId === lastSceneId) return;
+  lastSceneId = sceneId;
+  void queueDirectorAction(sceneId, () => restoreSceneTracking())
+    .catch(error => console.warn("evil-toolbox | Scene tracking restore", error));
+});
 Hooks.on("obs-utils.director.stateChanged", refresh);
 Hooks.on("updateSetting", setting => {
   if (typeof setting?.key === "string" && setting.key.startsWith("obs-utils.") && DIRECTOR_KEYS.has(setting.key.slice(10))) refresh();
