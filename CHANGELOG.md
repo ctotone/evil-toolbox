@@ -1,3 +1,12 @@
+## 1.7.3
+
+### Scènes et profils de configuration
+
+- Ajout du bouton « Configurer la scène par défaut » dans les options MJ. Toolbox utilise une scène temporaire et conserve les réglages par World. Les nouvelles scènes héritent des valeurs manquantes sans dépendance à Quick Scenes.
+- Ajout du profil de Chromatopsie pour Ginzzzu’s Portraits & NPC Dock 2.4.0. Chaque navigateur initialise aussi les préférences absentes pour la taille des noms (10) et le repli du dock PNJ.
+- Ajout du profil SmallTime 2.0.5 pour le format de la date et de l’heure, les horaires du soleil, l’obscurité et les effets lunaires. La date de campagne et la phase lunaire restent propres au World.
+- Le MJ actif initialise les profils une seule fois. Toolbox préserve les configurations existantes et demande confirmation si le World semble déjà utilisé. Les ajustements ultérieurs sont conservés.
+
 ## 1.7.1
 
 ### Rendu OBS

@@ -1,24 +1,59 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { initializePortraitsClient } from '../scripts/options/portraits.mjs';
 const hooks = new Map();
 globalThis.Hooks = {once: (name, fn) => hooks.set(name, fn), on: (name, fn) => hooks.set(name, fn)};
 const { groupToolboxSettings } = await import('../scripts/options/main.mjs');
 const registrations = [];
 
 test('native world setting keeps its existing key, default and scope, no popup', () => {
-  globalThis.game = {settings: {register: (...args) => registrations.push(args)}};
+  globalThis.game = {settings: {register: (...args) => registrations.push(args), registerMenu() {}}};
   class Field {
     constructor(options) { this.options = options; }
   }
-  globalThis.foundry = {data: {fields: {NumberField: Field, StringField: Field}}};
+  globalThis.foundry = {data: {fields: {NumberField: Field, StringField: Field}}, applications: {sheets: {SceneConfig: class {}}}};
   hooks.get('init')();
-  assert.equal(registrations.length, 12);
+  assert.equal(registrations.length, 16);
   assert.deepEqual(registrations.slice(1, 4).map(r=>[r[1],r[2].scope,r[2].config]), [["obsProfileState","world",false],["obsProfileBackup","world",false],["obsEnvironmentInitialized","world",false]]);
   const [namespace, key, config] = registrations[0];
   assert.equal(namespace, 'evil-toolbox'); assert.equal(key, 'obsAutoOwner');
   assert.equal(config.scope, 'world'); assert.equal(config.default, true);
   assert.equal(config.type, Boolean); assert.equal(config.config, true);
   assert.equal(typeof hooks.get('renderSettingsConfig'), 'function');
+});
+
+test('Ginzzzu initializes missing browser preferences once and preserves explicit defaults', async () => {
+  const moduleId = 'ginzzzu-portraits';
+  const font = moduleId + '.portraitNameFontSize';
+  const dock = moduleId + '.npcDockCollapsed';
+  const fields = new Map([
+    [font, {scope: 'client', default: 25}],
+    [dock, {scope: 'client', default: false}]
+  ]);
+  const values = new Map();
+  const g = {
+    user: {isGM: false},
+    modules: new Map([[moduleId, {active: true, version: '2.4.0'}]]),
+    settings: {
+      settings: fields,
+      storage: new Map([['client', {getItem: key => values.get(key) ?? null}]]),
+      get: (namespace, key) => values.get(namespace + '.' + key),
+      set: async (namespace, key, value) => values.set(namespace + '.' + key, value)
+    }
+  };
+  await initializePortraitsClient(g);
+  assert.equal(values.get(font), 10);
+  assert.equal(values.get(dock), true);
+  values.set(font, 18);
+  values.set(dock, false);
+  await initializePortraitsClient(g);
+  assert.equal(values.get(font), 18);
+  assert.equal(values.get(dock), false);
+  values.clear();
+  values.set(dock, false);
+  await initializePortraitsClient(g);
+  assert.equal(values.get(font), 10);
+  assert.equal(values.get(dock), false);
 });
 
 function appearanceClient({

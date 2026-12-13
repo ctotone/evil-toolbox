@@ -1,6 +1,6 @@
 # Evilbram Toolbox
 
-Version : 1.7.1
+Version : 1.7.3
 
 Identifiant technique : `evil-toolbox`
 
@@ -177,7 +177,7 @@ Le compendium `EVILBRAM - Règles systèmes de jeu` est rangé dans le dossier `
 
 ## Statut
 
-Version 1.7.1 : personnalisation des notifications de chat et du CSS dans les options Toolbox, sur `/game` pour le compte OBS. Enregistre les réglages, puis recharge le client OBS pour les appliquer.
+Version 1.7.3 : le MJ peut configurer les valeurs des nouvelles scènes depuis les options Toolbox. Les profils de Ginzzzu’s Portraits & NPC Dock 2.4.0 et de SmallTime 2.0.5 sont proposés ou appliqués une seule fois par World lorsque ces modules sont actifs et sans configuration préalable.
 
 ### Messages privés — 1.5.2
 

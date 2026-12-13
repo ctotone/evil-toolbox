@@ -1,4 +1,7 @@
 import { PACKAGE_ID, AUTO_OWNER_SETTING, resolveObsAccount } from "../obs-utils/config.mjs";
+import { registerPortraitsProfile, initializePortraitsClient } from "./portraits.mjs";
+import { smallTimeProfile, onWorldProfilesReady } from "./world-profiles.mjs";
+import { registerSceneDefaults } from "./scene-prototype.mjs";
 
 import { confirmGlobalOwner } from "../obs-utils/permissions.mjs";
 
@@ -101,8 +104,17 @@ Hooks.once("init", () => {
   registerProfileSettings();
   registerBootstrapSettings();
   registerAppearanceSettings();
+  registerPortraitsProfile();
+  registerSceneDefaults();
+  game.settings.register(PACKAGE_ID, smallTimeProfile.state, {
+    scope: "world", config: false, type: String, default: ""
+  });
 });
 
+Hooks.once("setup", () => {
+  void initializePortraitsClient().catch(error => console.error("evil-toolbox | Ginzzzu client preferences", error));
+});
+Hooks.once("ready", onWorldProfilesReady);
 registerBootstrapLifecycle();
 registerProfileLifecycle();
 Hooks.once("ready", applyObsAppearance);
