@@ -111,6 +111,7 @@
   ],
   "socket": true,
   "esmodules": [
+    "scripts/tools/gm-only-tables.mjs",
     "scripts/lighting-toolkit/main.mjs",
     "scripts/options/main.mjs",
     "scripts/sidebar/main.mjs",

@@ -170,6 +170,12 @@ Evil Toolbox 1.6.0 ajoute un monitoring passif dédié à **L’Appel de Cthulhu
 
 Le compendium `EVILBRAM - Règles systèmes de jeu` est rangé dans le dossier `EVILBRAM - Toolbox`.
 
+## Tables de tirage réservées aux MJ
+
+Dans le résumé de la fiche en édition, le MJ peut cocher **Réserver les résultats aux MJ**. Le choix est enregistré immédiatement sur la table. Les tirages natifs de cette table sont envoyés en aveugle aux MJ, même si un joueur lance le tirage. Les macros qui composent leur propre message sans référence à la table ne sont pas couvertes.
+
+Toolbox reprend le réglage de GM Only Tables 1.1.1 sans migration. Tant que ce module est actif, il garde la main. Après sa désactivation et le rechargement du monde, Toolbox utilise le même réglage. Gardez au moins l’un des deux modules actif pour protéger les tirages.
+
 ## Compatibilité
 
 - Foundry VTT minimum : v14

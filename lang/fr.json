@@ -1,4 +1,7 @@
 {
+  "EVIL_TOOLBOX.Tables.GMOnly": "Réserver les résultats aux MJ",
+  "EVIL_TOOLBOX.Tables.SaveError": "Impossible d’enregistrer la confidentialité de la table. Vérifie le réglage avant de tirer.",
+  "EVIL_TOOLBOX.Tables.Blocked": "Publication du tirage annulée pour préserver sa confidentialité.",
   "EVIL_TOOLBOX.SmallTime.Title": "Configuration de SmallTime",
   "EVIL_TOOLBOX.SmallTime.Confirm": "Appliquer une fois les réglages SmallTime de Chromatopsie à ce World ? Un refus conserve les réglages actuels et ferme définitivement cette demande pour ce World.",
   "EVIL_TOOLBOX.SmallTime.Applied": "Profil SmallTime appliqué. Recharge les clients pour actualiser l’affichage.",

@@ -1,4 +1,7 @@
 {
+  "EVIL_TOOLBOX.Tables.GMOnly": "Show results to GMs only",
+  "EVIL_TOOLBOX.Tables.SaveError": "Could not save table privacy. Check the setting before drawing.",
+  "EVIL_TOOLBOX.Tables.Blocked": "Table message cancelled to protect its privacy.",
   "EVIL_TOOLBOX.SmallTime.Title": "SmallTime settings",
   "EVIL_TOOLBOX.SmallTime.Confirm": "Apply the Chromatopsie SmallTime settings once to this world? Declining preserves the current settings and permanently dismisses this prompt for this world.",
   "EVIL_TOOLBOX.SmallTime.Applied": "SmallTime profile applied. Reload clients to refresh the display.",
