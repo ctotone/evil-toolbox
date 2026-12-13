@@ -7,6 +7,19 @@
 - Ajout du profil SmallTime 2.0.5 pour le format de la date et de l’heure, les horaires du soleil, l’obscurité et les effets lunaires. La date de campagne et la phase lunaire restent propres au World.
 - Le MJ actif initialise les profils une seule fois. Toolbox préserve les configurations existantes et demande confirmation si le World semble déjà utilisé. Les ajustements ultérieurs sont conservés.
 
+### Tables de tirage réservées aux MJ
+
+- Intégration de GM Only Tables. Dans le résumé de la fiche d’une table, le MJ peut cocher « Réserver les résultats aux MJ ». Les tirages natifs de cette table sont alors envoyés en aveugle aux MJ, même si un joueur les déclenche.
+- Les tables déjà configurées conservent leur réglage sans migration. Tant que GM Only Tables est actif, il gère les tirages. Après sa désactivation et le rechargement du monde, Toolbox prend le relais.
+
+## 1.7.2
+
+### OBS Stream Director et permissions
+
+- Le mode de suivi et sa cible sont mémorisés par scène et restaurés au retour sur celle-ci. Une scène sans réglage ou dont le jeton suivi a été supprimé revient à « Suivre tous les jetons possédés ».
+- Le bouton d’ajustement de la carte utilise désormais une icône à quatre coins.
+- Lorsque l’attribution automatique est activée, le compte OBS reçoit explicitement le droit Observateur sur les acteurs créés, importés ou dupliqués dans le monde, même si les données entrantes lui accordaient le droit Propriétaire. La caméra OBS, les acteurs existants et les modifications manuelles ultérieures sont préservés.
+
 ## 1.7.1
 
 ### Rendu OBS
