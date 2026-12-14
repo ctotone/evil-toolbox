@@ -57,14 +57,16 @@ test("error releases pending action for another attempt", async () => {
   await assert.rejects(executePartyAction("resetFog", game), /test/);
   assert.equal(partyContext(game).find(a => a.id === "resetFog").disabled, false);
 });
-test("template, localization and styles include separate two-column party block", () => {
+test("template, localization and styles include compact three-column party block", () => {
   const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
   const template = read("../templates/sidebar/toolbox.hbs");
   assert.ok(template.indexOf("evil-toolbox-director-block") < template.indexOf("evil-toolbox-party-block"));
+  assert.deepEqual([...template.matchAll(/<details [^>]*data-section="(\w+)"/g)].map(m=>m[1]), ["obs","party","lists","fx"]);
+  assert.equal(template.match(/<summary>/g).length,4);
   assert.match(template, /data-party-action="{{id}}"/);
   assert.match(template, /<\/button>\s*<span class="evil-toolbox-party-label"/);
   const css = read("../styles/tools/sidebar.css");
-  assert.match(css, /evil-toolbox-party-grid[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/);
+  assert.match(css, /evil-toolbox-party-grid[^}]*grid-template-columns: repeat\(3, minmax\(0, 1fr\)\)/);
   assert.match(css, /evil-toolbox-party-button[^}]*aspect-ratio: 1 \/ 1/);
   for (const lang of ["fr", "en"]) {
     const translations = JSON.parse(read(`../lang/${lang}.json`));

@@ -1,10 +1,10 @@
 # Evilbram Toolbox — Modules intégrés et suivi de compatibilité
 
-Relevé du 13 décembre 2026 · Foundry 14.371 · Toolbox 1.7.3 · dépôt local `main` à `f25b4c6`
+Mise à jour du 14 décembre 2026 · Foundry 14.371 · Toolbox 1.7.4 · base Git locale 0a6f9e5
 
 Ce registre sert à retrouver les projets à comparer après une évolution majeure de Foundry, d’un système de jeu ou d’un module source. Les chemins sont relatifs à la racine de Toolbox. Les liens externes renvoient aux projets d’origine. Une version installée localement ne prouve ni la version du code repris ni la dernière version disponible.
 
-**Deux états à distinguer.** Le dépôt 1.7.3 contient les quatre premières lignes. GM Only Tables a été ajouté ensuite dans le DEV et validé par le propriétaire dans Foundry. Il manque encore dans ce commit, même si les deux manifestes affichent 1.7.3. Le report du DEV dans la copie Git locale a été effectué le 13 décembre 2026 en conservant la version 1.7.3.
+GM Only Tables a rejoint la 1.7.3 dans le commit 7b511c8. La 1.7.4 reprend le principe de la règle de déplacement de Ghorin avec un filtrage propre à Toolbox.
 
 ## 1. Projets dont Toolbox assure elle-même la fonction
 
@@ -15,6 +15,7 @@ Ce registre sert à retrouver les projets à comparer après une évolution maje
 | [Evil Messenger](https://github.com/ctotone/evil-messenger) · `evil-messenger` | Messagerie en 1.4.0 · `ba1db76`, alignement en 1.5.2 | Référence fonctionnelle 1.0.0 selon le changelog. Copie autonome locale 1.0.2 au relevé. |
 | [Quick Scenes & Handouts](https://foundryvtt.com/packages/quick-scenes) · `quick-scenes` | 1.7.3 · `f25b4c6` | Reprise fonctionnelle partielle. Seule la scène par défaut est concernée. |
 | [GM Only Tables](https://github.com/Kergalli/gm-only-tables) · `gm-only-tables` | DEV après la publication 1.7.3 | [Source 1.1.1](https://github.com/Kergalli/gm-only-tables/tree/v1.1.1) étudiée lors du portage. Reporté dans le dépôt local en 1.7.3. |
+| [Remove the drag ruler of tokens](https://gitlab.com/ghorin/ghorin-no-token-dragruler) · ghorin-no-token-dragruler | 1.7.4 | Ghorin 0.0.3. Reprise du principe avec trois modes de visibilité. |
 
 ### Ownership Viewer — affichage des permissions
 
@@ -26,13 +27,13 @@ Ce registre sert à retrouver les projets à comparer après une évolution maje
 
 - **Code** — [scripts/lighting-toolkit/](../scripts/lighting-toolkit/), notamment `main.mjs`, `scene-tools.mjs`, `presets.mjs`, `constants.mjs` et `export-import.mjs`. Voir aussi [styles/tools/lighting-toolkit.css](../styles/tools/lighting-toolkit.css) et `presets/`.
 - **Préserver** les flags `evil-light-toolkit`, le schéma `evil-light-toolkit.ambient-light-preset`, les anciens presets et les chemins de ressources propres à Toolbox.
-- **Écart repéré au relevé** — la copie autonome locale utilise `preCreateAmbientLight` et `bindToolkitAmbientLightToViewedLevel`. Ces mécanismes sont absents des scripts d’éclairage Toolbox examinés. Vérifier le résultat en jeu avant de décider d’un report. Ce constat ne démontre pas à lui seul un dysfonctionnement.
+- **Report 1.7.4** — preCreateAmbientLight et bindToolkitAmbientLightToViewedLevel adaptés au périmètre de flags historique. Voir [les tests des niveaux](../tests/lighting-levels.test.mjs).
 - **Recette** — créer une lumière sur chacun de deux niveaux d’une scène, vérifier sa visibilité en changeant de niveau, puis exporter et réimporter un ancien preset. Refaire le contrôle de l’obscurité avec et sans SmallTime.
 
 ### Evil Messenger — messages privés
 
 - **Code** — [scripts/tools/private-messages.js](../scripts/tools/private-messages.js), [CSS](../styles/tools/private-messages.css) et [macro d’accès](../scripts/macros/private-messages.mjs).
-- **Comparer** les changements intervenus depuis 1.0.0, en commençant par les versions allant jusqu’à 1.0.2. L’alignement documenté exclut la localisation du module autonome. Conserver le canal `module.evil-toolbox`, les messages privés natifs `ChatMessage` et la lecture des anciens historiques.
+- **Comparer** les changements après 1.0.2. La comparaison du 14 décembre confirme que Toolbox intègre déjà les évolutions des non-lus et des contacts. L’alignement documenté exclut la localisation du module autonome. Conserver le canal `module.evil-toolbox`, les messages privés natifs `ChatMessage` et la lecture des anciens historiques.
 - **Recette** — ouvrir deux clients et un tiers non destinataire. Tester messages classiques et popup, envois individuels à plusieurs contacts, jets privés `/r` et `/roll`, présence, saisie, « Vu » et historique après reconnexion. Le tiers ne doit recevoir ni contenu ni notification privée. Vérifier les fenêtres déjà ouvertes.
 
 ### Quick Scenes & Handouts — scène par défaut uniquement
@@ -47,6 +48,16 @@ Ce registre sert à retrouver les projets à comparer après une évolution maje
 - **Compatibilité des mondes** — conserver exactement `flags.gm-only-tables.gmOnly`, y compris la valeur explicite `false`. Lecture directe et écriture ciblée par `table.update`, car le périmètre d’un module désactivé peut être refusé par `getFlag` et `setFlag`. Aucune migration globale. Quand le module autonome est actif, Toolbox lui laisse la main.
 - **Comparer** `renderRollTableSheet`, `renderRollTableSheet5e`, `preCreateChatMessage`, le lien `flags.core.RollTable` avec une table du monde et la visibilité `whisper` vers les MJ avec `blind: true`. Une macro produisant un message sans référence à la table échappe à ce contrôle.
 - **Recette prioritaire** — sur une copie de monde ancien, désactiver le module autonome, recharger, vérifier une table protégée et une table ordinaire. Tirer depuis la fiche et par macro en mode public avec un joueur, puis vérifier côté MJ, auteur et autre joueur. Décocher, recharger, recocher et recharger. Réactiver le module source et vérifier qu’une seule case apparaît et que le réglage persiste.
+
+### Règle de déplacement des tokens
+
+- [Filtre Toolbox](../scripts/tools/token-ruler.mjs), [options](../scripts/options/main.mjs) et [tests](../tests/token-ruler.test.mjs). Le module autonome conserve la priorité lorsqu’il est actif.
+- Revoir CONFIG.Token.rulerClass, isVisible, refresh, Token._refreshRuler, les mouvements planifiés, la permission SHOW_RULER et les règles propres aux systèmes. Préserver la règle manuelle.
+- Tester les trois modes avec deux joueurs, le MJ et OBS, notamment le déplacement par un autre propriétaire, les tokens masqués et le survol après déplacement.
+
+### Favoris audio natifs
+
+- [Soundboard](../scripts/sidebar/soundboard.mjs). Vérifier le HTML de PlaylistDirectory, les sélecteurs des deux étoiles, playAll, stopAll, playNext, les requêtes utilisateur et le canal Interface. Tester séparément la préécoute, la diffusion et les playlists.
 
 ## 2. Modules dont Toolbox utilise encore l’installation externe
 

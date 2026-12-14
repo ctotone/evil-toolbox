@@ -13,7 +13,11 @@ test('native world setting keeps its existing key, default and scope, no popup',
   }
   globalThis.foundry = {data: {fields: {NumberField: Field, StringField: Field}}, applications: {sheets: {SceneConfig: class {}}}};
   hooks.get('init')();
-  assert.equal(registrations.length, 16);
+  assert.equal(registrations.length, 17);
+  const ruler = registrations.find(([,key]) => key === "tokenRulerVisibility")[2];
+  assert.equal(ruler.scope, "world");
+  assert.equal(ruler.default, "personal");
+  assert.deepEqual(Object.keys(ruler.choices), ["off", "personal", "native"]);
   assert.deepEqual(registrations.slice(1, 4).map(r=>[r[1],r[2].scope,r[2].config]), [["obsProfileState","world",false],["obsProfileBackup","world",false],["obsEnvironmentInitialized","world",false]]);
   const [namespace, key, config] = registrations[0];
   assert.equal(namespace, 'evil-toolbox'); assert.equal(key, 'obsAutoOwner');

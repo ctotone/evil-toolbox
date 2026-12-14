@@ -1,27 +1,53 @@
-.evil-toolbox-sidebar-content { padding: 8px; overflow-y: auto; min-height: 0; }
-.evil-toolbox-director-block { min-width: 0; margin: 0; padding: 8px; display: flex; flex-direction: column; gap: 7px; border: 1px solid var(--color-border, currentColor); border-radius: 4px; }
-.evil-toolbox-director-block legend { font-weight: 600; padding: 0 5px; }
-.evil-toolbox-director-block legend i { margin-right: 4px; }
+.evil-fx-row { display:grid; grid-template-columns:minmax(0,1fr) 28px; gap:4px; margin-top:4px; }
+.evil-fx-board button { width:100%; min-width:0; margin:0; --button-size:26px; min-height:26px; height:auto; padding:2px 5px; font-size:12px; }
+.evil-fx-board :is([data-fx="play"], [data-list-action="toggle"]) { display:flex; justify-content:flex-start; align-items:center; gap:6px; }
+.evil-toolbox-sidebar-content .evil-fx-row button[aria-pressed="true"] {
+  background: #4b0606;
+  color: #fff;
+}
+.evil-toolbox-sidebar-content .evil-fx-row button[aria-pressed="true"] :is(i, span) { color: inherit; }
+.evil-fx-board button span { overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.evil-playlist-board button:only-child { grid-column:1 / -1; }
+.evil-fx-board [data-fx="stop"] { margin-top:8px; }
+/* Foundry reserves 64px for the native controls. Fit the star and the current transport buttons. */
+.playlists-sidebar .playlist-header > .playlist-controls:has(> .evil-fx-star) {
+  flex: 0 0 max-content;
+  flex-wrap: nowrap;
+}
+.playlists-sidebar .playlist-header:has(> .playlist-controls > .evil-fx-star) > .playlist-name {
+  flex: 1 1 0;
+  min-width: 0;
+}
+:is(.sound header, .playlist-controls) button.evil-fx-star { flex:0 0 18px; width:18px; padding:0; }
+:is(.sound header, .playlist-controls) button.evil-fx-star[aria-pressed="true"] { color:#e7ad44; }
+#sidebar-content .tab.evil-toolbox-sidebar { min-height:0; max-height:100%; overflow:hidden; }
+.evil-toolbox-sidebar-content {
+  box-sizing:border-box; flex:1 1 0; min-height:0; height:100%; max-height:100%;
+  overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; padding:5px;
+}
+.evil-toolbox-sidebar-content > details {
+  min-width:0; margin:0 0 6px; padding:3px 6px; border:1px solid var(--color-border,currentColor); border-radius:4px;
+}
+.evil-toolbox-sidebar-content > details[open] { padding-bottom:7px; }
+.evil-toolbox-sidebar-content summary { cursor:pointer; font-weight:600; line-height:22px; user-select:none; }
+.evil-toolbox-sidebar-content summary i { margin-right:4px; }
+.evil-toolbox-director-block > :not(summary) { margin-top:5px; }
 .evil-toolbox-director-row { display: flex; gap: 5px; align-items: center; }
 .evil-toolbox-director-row select { flex: 1 1 0; min-width: 0; height: 28px; margin-left: 10px; }
 .evil-toolbox-director-block button.evil-toolbox-director-icon { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; flex: 0 0 28px; margin: 0; padding: 0; font-size: 15px; border-radius: 4px; }
 .evil-toolbox-director-block .evil-toolbox-director-modes { flex-wrap: wrap; }
-.evil-toolbox-director-block .evil-toolbox-director-modes button.evil-toolbox-director-icon { width: 38px; height: 36px; flex-basis: 38px; font-size: 18px; }
+.evil-toolbox-director-block .evil-toolbox-director-modes button.evil-toolbox-director-icon { width: 30px; height: 28px; flex-basis: 30px; font-size: 15px; }
 .evil-toolbox-director-block button.is-active { outline: 2px solid #58a966; outline-offset: -2px; }
-.evil-toolbox-director-section { font-size: 11px; font-weight: 600; text-transform: uppercase; opacity: .8; margin-top: 10px; }
+.evil-toolbox-director-section { font-size: 11px; font-weight: 600; text-transform: uppercase; opacity: .8; }
 .evil-toolbox-director-presets-title { border-top: 1px solid var(--color-border, currentColor); padding-top: 7px; }
 .evil-toolbox-director-presets { display: flex; flex-direction: column; gap: 4px; }
 .evil-toolbox-director-presets button { width: 100%; display: flex; align-items: center; gap: 6px; justify-content: flex-start; min-width: 0; margin: 0; padding: 3px 6px; }
 .evil-toolbox-director-presets button span { flex: 1; text-align: left; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .evil-toolbox-director-target { font-size: 11px; overflow-wrap: anywhere; }
 
-/* Second independent block; native button theme is preserved. */
-.evil-toolbox-party-block { min-width: 0; margin: 12px 0 0; padding: 8px; border: 1px solid var(--color-border, currentColor); border-radius: 4px; }
-.evil-toolbox-party-block legend { font-weight: 600; padding: 0 5px; }
-.evil-toolbox-party-block legend i { margin-right: 4px; }
-.evil-toolbox-party-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 8px; align-items: start; }
-.evil-toolbox-party-item { display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
-.evil-toolbox-party-block button.evil-toolbox-party-button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: min(100%, 92px); height: auto; aspect-ratio: 1 / 1; flex: none; margin: 0; padding: 0; border-radius: 4px; font-size: 32px; }
-.evil-toolbox-party-label { font-size: 12px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
+.evil-toolbox-party-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 5px; gap: 7px 4px; align-items: start; }
+.evil-toolbox-party-item { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+.evil-toolbox-party-block button.evil-toolbox-party-button { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: min(100%, 42px); height: auto; aspect-ratio: 1 / 1; flex: none; margin: 0; padding: 0; border-radius: 4px; font-size: 32px; }
+.evil-toolbox-party-label { font-size: 11px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
 
 .evil-toolbox-party-button img { display: block; width: 65%; height: 65%; object-fit: contain; border: 0; box-shadow: none; }

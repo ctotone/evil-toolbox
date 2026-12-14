@@ -7,7 +7,7 @@ import {
   FOUNDRY_GENERATION
 } from "./constants.mjs";
 
-const POSITION_KEYS = new Set(["_id", "x", "y"]);
+const POSITION_KEYS = new Set(["_id", "x", "y", "levels"]);
 
 export async function loadBuiltinPresets() {
   const presets = [];
@@ -64,6 +64,8 @@ export function ambientLightDataForPlacement(preset, { x = 0, y = 0 } = {}) {
   data.x = x;
   data.y = y;
   delete data._id;
+  // Older exports may carry level IDs from an unrelated scene.
+  delete data.levels;
   data.name ||= preset.label;
   data.flags ??= {};
   data.flags[FEATURE_ID] = {

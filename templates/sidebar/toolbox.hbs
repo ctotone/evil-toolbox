@@ -1,6 +1,6 @@
 <div class="evil-toolbox-sidebar-content">
-  <fieldset class="evil-toolbox-director-block">
-    <legend><i class="fa-solid fa-video" aria-hidden="true"></i> OBS Stream Director</legend>
+  <details class="evil-toolbox-director-block" data-section="obs" {{#unless collapsed.obs}}open{{/unless}}>
+    <summary><i class="fa-solid fa-video" aria-hidden="true"></i> OBS Stream Director</summary>
     {{#if available}}
       <div class="evil-toolbox-director-row">
         <button type="button" class="evil-toolbox-director-icon {{#if clamp}}is-active{{/if}}" data-director="clamp" aria-pressed="{{clamp}}" title="{{localize 'obs-utils.strings.limitCanvas'}}" aria-label="{{localize 'obs-utils.strings.limitCanvas'}}"><i class="fas fa-arrows-maximize" aria-hidden="true"></i></button>
@@ -26,10 +26,10 @@
         </div>
       {{/if}}
     {{else}}<p class="hint">{{message}}</p>{{/if}}
-  </fieldset>
+  </details>
   {{#if partyActions.length}}
-    <fieldset class="evil-toolbox-party-block">
-      <legend><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> {{localize 'EVIL_TOOLBOX.Party.Title'}}</legend>
+    <details class="evil-toolbox-party-block" data-section="party" {{#unless collapsed.party}}open{{/unless}}>
+      <summary><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> {{localize 'EVIL_TOOLBOX.Party.Title'}}</summary>
       <div class="evil-toolbox-party-grid">
         {{#each partyActions}}
           <div class="evil-toolbox-party-item">
@@ -40,6 +40,37 @@
           </div>
         {{/each}}
       </div>
-    </fieldset>
+    </details>
   {{/if}}
+  {{#if favoriteLists.length}}
+  <details class="evil-fx-board evil-playlist-board" data-section="lists" {{#unless collapsed.lists}}open{{/unless}}>
+    <summary><i class="fa-solid fa-music"></i> {{localize "EVIL_TOOLBOX.List.Title"}}</summary>
+    {{#each favoriteLists}}
+      <div class="evil-fx-row">
+        <button type="button" data-list-action="toggle" data-id="{{id}}" aria-pressed="{{playing}}" {{disabled disabled}}
+          title="{{name}} — {{#if playing}}{{localize 'PLAYLIST.Stop'}}{{else}}{{localize 'PLAYLIST.Play'}}{{/if}}">
+          <i class="fa-solid {{#if playing}}fa-stop{{else}}fa-play{{/if}}"></i><span>{{name}}</span>
+        </button>
+        {{#if skip}}
+          <button type="button" data-list-action="next" data-id="{{id}}" {{#unless canSkip}}disabled{{/unless}}
+            title="{{localize 'EVIL_TOOLBOX.List.Next'}}" aria-label="{{localize 'EVIL_TOOLBOX.List.Next'}} — {{name}}"><i class="fa-solid fa-forward-step"></i></button>
+        {{/if}}
+      </div>
+    {{/each}}
+  </details>
+  {{/if}}
+  <details class="evil-fx-board" data-section="fx" {{#unless collapsed.fx}}open{{/unless}}>
+    <summary><i class="fa-solid fa-volume-high"></i> {{localize "EVIL_TOOLBOX.FX.Title"}}</summary>
+    {{#each fx}}
+      <div class="evil-fx-row">
+        <button type="button" data-fx="play" data-id="{{id}}" title="{{playlist}} — {{name}}">
+          <i class="fa-solid fa-play"></i><span>{{name}}</span>
+        </button>
+        <button type="button" data-fx="preview" data-id="{{id}}" title="{{localize 'EVIL_TOOLBOX.FX.Preview'}}" aria-label="{{localize 'EVIL_TOOLBOX.FX.Preview'}} — {{name}}"><i class="fa-solid fa-headphones"></i></button>
+      </div>
+    {{else}}
+      <p class="hint">{{localize "EVIL_TOOLBOX.FX.Empty"}}</p>
+    {{/each}}
+    <button type="button" data-fx="stop"><i class="fa-solid fa-stop"></i> {{localize "EVIL_TOOLBOX.FX.Stop"}}</button>
+  </details>
 </div>

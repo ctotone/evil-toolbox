@@ -1,3 +1,23 @@
+## 1.7.4
+
+### Volet Toolbox et favoris audio
+
+- Les quatre blocs du volet MJ se replient indépendamment et conservent leur état pendant les actualisations. Le volet défile verticalement et les six commandes de gestion de partie tiennent sur deux rangées.
+- Une étoile dans les playlists Foundry ajoute ou retire une playlist ou un bruitage des favoris du MJ pour ce monde.
+- Les raccourcis de playlists utilisent les commandes natives de lecture, d’arrêt et de passage au titre suivant. Foundry conserve la gestion des fondus, des répétitions et de l’ordre de lecture.
+- Un clic diffuse un bruitage aux comptes connectés, OBS compris. Le casque permet une préécoute locale. Un second clic arrête uniquement la lecture choisie. Les boutons actifs passent au bordeaux.
+- « Arrêter les bruitages » coupe les effets et les préécoutes du volet sans interrompre les playlists.
+
+### Gestion des tokens
+
+- Le MJ choisit la visibilité de la règle de déplacement par monde. Par défaut, seuls les MJ et la personne qui déplace le token voient son trajet, sous réserve des permissions natives. Les joueurs voient au survol l’historique de leurs propres personnages. Le compte joueur OBS ne voit pas ces tracés.
+- Les autres modes masquent la règle pour tous ou rétablissent le comportement natif. La règle de mesure manuelle reste inchangée.
+
+### Éclairage
+
+- Les lumières créées à partir des presets Toolbox sont rattachées au niveau consulté au moment du placement, avec une élévation adaptée. Les affectations explicites des lumières dupliquées sont préservées.
+- Les presets exportés ou réutilisés ne transportent plus les identifiants de niveaux de la scène d’origine.
+
 ## 1.7.3
 
 ### Scènes et profils de configuration

@@ -1,4 +1,5 @@
 import { DIRECTOR_KEYS, directorContext, executeDirector, restoreSceneTracking } from "../obs-utils/director.mjs";
+import { bindBoard, boardContext, playlistContext, registerBoard } from "./soundboard.mjs";
 import { partyContext, executePartyAction } from "./party.mjs";
 const TAB = "evil-toolbox";
 const instances = new Set();
@@ -32,6 +33,7 @@ export function insertTab(tabs, key, descriptor, after = "actors") {
   return Object.fromEntries(entries);
 }
 Hooks.once("init", () => {
+  registerBoard(refresh);
   const { AbstractSidebarTab } = foundry.applications.sidebar;
   const { HandlebarsApplicationMixin } = foundry.applications.api;
   class ToolboxSidebar extends HandlebarsApplicationMixin(AbstractSidebarTab) {
@@ -39,7 +41,8 @@ Hooks.once("init", () => {
     static DEFAULT_OPTIONS = { classes: ["evil-toolbox-sidebar"], window: { title: "EVIL_TOOLBOX.Director.Tab" } };
     static PARTS = { director: { template: "modules/evil-toolbox/templates/sidebar/toolbox.hbs", scrollable: [".evil-toolbox-sidebar-content"] } };
     async _prepareContext(options) {
-      return { ...(await super._prepareContext(options)), ...directorContext(), partyActions: partyContext() };
+      return { ...(await super._prepareContext(options)), ...directorContext(), partyActions: partyContext(),
+        collapsed: this.collapsedSections, fx: boardContext(), favoriteLists: playlistContext() };
     }
     async _onRender(context, options) {
       await super._onRender(context, options);
@@ -47,6 +50,13 @@ Hooks.once("init", () => {
       const root = this.element.querySelector(".evil-toolbox-sidebar-content");
       if (!root || root.dataset.bound) return;
       root.dataset.bound = "true";
+      this.collapsedSections ??= {};
+      for (const section of root.querySelectorAll("details[data-section]")) {
+        section.addEventListener("toggle", () => {
+          if (section.isConnected) this.collapsedSections[section.dataset.section] = !section.open;
+        });
+      }
+      bindBoard(root);
       const run = async (control, action, value) => {
         if (control.disabled || this._directorBusy) return;
         this._directorBusy = true;

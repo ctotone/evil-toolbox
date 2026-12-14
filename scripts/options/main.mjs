@@ -2,6 +2,7 @@ import { PACKAGE_ID, AUTO_OWNER_SETTING, resolveObsAccount } from "../obs-utils/
 import { registerPortraitsProfile, initializePortraitsClient } from "./portraits.mjs";
 import { smallTimeProfile, onWorldProfilesReady } from "./world-profiles.mjs";
 import { registerSceneDefaults } from "./scene-prototype.mjs";
+import { installTokenRuler, registerTokenRuler, RULER_KEY } from "../tools/token-ruler.mjs";
 
 import { confirmGlobalOwner } from "../obs-utils/permissions.mjs";
 
@@ -12,6 +13,7 @@ import { OBS_NOTIFICATION_SETTINGS, OBS_CUSTOM_CSS_SETTINGS, registerAppearanceS
 
 const PREFIX = "EVIL_TOOLBOX.Options";
 const categories = [
+  { id: "tokens", title: "EVIL_TOOLBOX.Ruler.Section", settings: [RULER_KEY] },
   { id: "obs", title: `${PREFIX}.ObsSection`, settings: [AUTO_OWNER_SETTING] },
   { id: "obs-notifications", title: "EVIL_TOOLBOX.OBSAppearance.Notifications", settings: OBS_NOTIFICATION_SETTINGS },
   { id: "obs-css", title: "EVIL_TOOLBOX.OBSAppearance.CustomCss", settings: OBS_CUSTOM_CSS_SETTINGS }
@@ -106,12 +108,14 @@ Hooks.once("init", () => {
   registerAppearanceSettings();
   registerPortraitsProfile();
   registerSceneDefaults();
+  registerTokenRuler();
   game.settings.register(PACKAGE_ID, smallTimeProfile.state, {
     scope: "world", config: false, type: String, default: ""
   });
 });
 
 Hooks.once("setup", () => {
+  installTokenRuler();
   void initializePortraitsClient().catch(error => console.error("evil-toolbox | Ginzzzu client preferences", error));
 });
 Hooks.once("ready", onWorldProfilesReady);

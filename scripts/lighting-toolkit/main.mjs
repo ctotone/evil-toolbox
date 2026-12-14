@@ -2,6 +2,7 @@ import { PACKAGE_ID, FEATURE_ID, FEATURE_TITLE, TOOL_ID, PREVIOUS_DARKNESS_SETTI
 import { loadBuiltinPresets } from "./presets.mjs";
 import {
   activatePresetForDrawing,
+  bindToolkitAmbientLightToViewedLevel,
   exportControlledAmbientLight,
   placePresetAtCoordinates
 } from "./export-import.mjs";
@@ -31,6 +32,10 @@ Hooks.once("ready", async () => {
   document.addEventListener("dragstart", onPresetDragStart);
   document.addEventListener("click", onToolkitClick);
 
+});
+
+Hooks.on("preCreateAmbientLight", document => {
+  bindToolkitAmbientLightToViewedLevel(document);
 });
 
 Hooks.on("dropCanvasData", async (_canvas, data) => {

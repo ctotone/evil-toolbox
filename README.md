@@ -1,6 +1,6 @@
 # Evilbram Toolbox
 
-Version : 1.7.3
+Version : 1.7.4
 
 Identifiant technique : `evil-toolbox`
 
@@ -32,6 +32,16 @@ Un onglet natif Toolbox (icône outils croisés), placé sous le répertoire Act
 ### Gestion partie
 
 Six boutons utilisant les icônes des macros : Amener ici, Stop musique, Reset brouillard, Éclair, Tic Tac et Fermer visuels. Chaque action utilise la même API que les macros et la Console MJ. Fermer visuels ferme les médias Share Media en plein écran sur les clients connectés, MJ et OBS compris.
+
+### Playlists favorites
+
+Clique sur l’étoile près des commandes d’une playlist pour afficher son raccourci dans Toolbox. Un clic sur son nom lance ou arrête la playlist via Foundry. En mode séquentiel ou aléatoire, le bouton **Titre suivant** est disponible pendant la lecture. Les fondus et les répétitions suivent les réglages natifs. Le bouton **Arrêter les bruitages** laisse les playlists intactes.
+
+### Bruitages favoris
+
+Dans les playlists du monde, le MJ clique sur l’étoile d’une piste pour l’ajouter au volet Toolbox ou la retirer. Chaque MJ conserve sa sélection par monde, dans l’ordre d’ajout.
+
+Dans **Bruitages favoris**, le casque lance une préécoute locale. Le nom de la piste déclenche une lecture unique pour tous les comptes connectés, OBS compris. Un second clic sur le même bouton arrête uniquement cette écoute. La préécoute et la diffusion sont indépendantes. Le son utilise le volume de la piste et le canal Interface de chaque client. **Arrêter les bruitages** coupe uniquement les sons du volet, préécoutes comprises. Les playlists poursuivent leur lecture.
 
 ## Intégration OBS Utils
 
@@ -170,6 +180,16 @@ Evil Toolbox 1.6.0 ajoute un monitoring passif dédié à **L’Appel de Cthulhu
 
 Le compendium `EVILBRAM - Règles systèmes de jeu` est rangé dans le dossier `EVILBRAM - Toolbox`.
 
+## Gestion des tokens
+
+Dans les options Toolbox, le MJ règle la visibilité de la distance de déplacement pour le monde entier.
+
+- **Désactivée** masque la règle des tokens et leur historique, y compris pour les MJ.
+- **Joueur concerné et MJ** (par défaut) réserve le tracé à la personne qui déplace le token et aux MJ. Au survol, les joueurs voient l’historique de leurs propres personnages. Le compte joueur nommé `OBS` ne voit aucune règle de token dans ce mode.
+- **Tout le monde** conserve l’affichage habituel de Foundry.
+
+La règle manuelle reste disponible dans les trois modes. Les permissions natives, notamment le partage des mesures, continuent de s’appliquer. Le filtre agit sur l’affichage local. Si Remove the drag ruler of tokens de Ghorin est actif, il garde la main et l’option Toolbox est masquée.
+
 ## Tables de tirage réservées aux MJ
 
 Dans le résumé de la fiche en édition, le MJ peut cocher **Réserver les résultats aux MJ**. Le choix est enregistré immédiatement sur la table. Les tirages natifs de cette table sont envoyés en aveugle aux MJ, même si un joueur lance le tirage. Les macros qui composent leur propre message sans référence à la table ne sont pas couvertes.
@@ -183,7 +203,9 @@ Toolbox reprend le réglage de GM Only Tables 1.1.1 sans migration. Tant que ce 
 
 ## Statut
 
-Version 1.7.3 : le MJ peut configurer les valeurs des nouvelles scènes depuis les options Toolbox. Les profils de Ginzzzu’s Portraits & NPC Dock 2.4.0 et de SmallTime 2.0.5 sont proposés ou appliqués une seule fois par World lorsque ces modules sont actifs et sans configuration préalable.
+La version 1.7.4 ajoute les favoris audio, les blocs repliables du volet MJ et le réglage de visibilité des déplacements. Les presets d’éclairage tiennent compte du niveau consulté.
+
+Depuis la version 1.7.3, le MJ peut configurer les valeurs des nouvelles scènes depuis les options Toolbox. Les profils de Ginzzzu’s Portraits & NPC Dock 2.4.0 et de SmallTime 2.0.5 sont proposés ou appliqués une seule fois par World lorsque ces modules sont actifs et sans configuration préalable.
 
 ### Messages privés — 1.5.2
 
